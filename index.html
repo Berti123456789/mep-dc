@@ -1,10 +1,338 @@
 <!DOCTYPE html>
-<html>
+<html lang="sq">
 <head>
-  <title>MEP-DC Engineering</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEP-DC | Engineering Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--steel:#0a1628;--steel2:#162040;--accent:#e8a020;--accent2:#f4c060;--muted:#8a9bb0;--white:#fff}
+  body{font-family:'Barlow',sans-serif;background:var(--steel);color:var(--white);overflow-x:hidden}
+
+  .lang-bar{position:fixed;top:0;width:100%;z-index:200;background:#060e1b;border-bottom:1px solid rgba(232,160,32,0.15);display:flex;justify-content:flex-end;align-items:center;padding:0 4rem;height:38px;gap:10px}
+
+  .flag-btn{position:relative;cursor:pointer;border:2px solid transparent;border-radius:3px;line-height:0;transition:all 0.2s;flex-shrink:0;padding:1px}
+  .flag-btn svg{width:38px;height:26px;display:block;border-radius:2px}
+  .flag-btn.active{border-color:var(--accent)}
+  .flag-btn:not(.active){opacity:0.45;filter:grayscale(20%)}
+  .flag-btn:not(.active):hover{opacity:1;filter:none}
+
+  .flag-tooltip{position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--steel);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:11px;letter-spacing:2px;padding:3px 9px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity 0.15s;z-index:300;border-radius:2px}
+  .flag-tooltip::before{content:'';position:absolute;top:-5px;left:50%;transform:translateX(-50%);border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:5px solid var(--accent)}
+  .flag-btn:hover .flag-tooltip{opacity:1}
+
+  nav{position:fixed;top:38px;width:100%;z-index:100;background:rgba(10,22,40,0.95);backdrop-filter:blur(8px);border-bottom:1px solid rgba(232,160,32,0.2);padding:0 4rem}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:26px;letter-spacing:3px;color:var(--white)}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:2.5rem;list-style:none}
+  .nav-links a{font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color 0.2s;cursor:pointer}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-cta{background:var(--accent);color:var(--steel);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;padding:10px 24px;border:none;cursor:pointer;transition:background 0.2s}
+  .nav-cta:hover{background:var(--accent2)}
+
+  #hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 4rem;padding-top:102px;position:relative;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,var(--steel) 40%,#0d1f3d 100%);z-index:0}
+  .grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(232,160,32,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(232,160,32,0.04) 1px,transparent 1px);background-size:60px 60px;z-index:0}
+  .hero-content{position:relative;z-index:1}
+  .hero-tag{display:inline-flex;align-items:center;gap:10px;background:rgba(232,160,32,0.1);border:1px solid rgba(232,160,32,0.3);padding:6px 16px;margin-bottom:2rem}
+  .hero-tag span{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent)}
+  .hero-dot{width:6px;height:6px;background:var(--accent);border-radius:50%}
+  h1{font-family:'Barlow Condensed',sans-serif;font-size:68px;font-weight:800;line-height:0.95;letter-spacing:-1px;text-transform:uppercase;margin-bottom:1.5rem}
+  h1 .line2{color:var(--accent)}
+  .hero-desc{font-size:16px;font-weight:300;color:var(--muted);line-height:1.8;max-width:440px;margin-bottom:2.5rem}
+  .hero-btns{display:flex;gap:1rem}
+  .btn-primary{background:var(--accent);color:var(--steel);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;padding:14px 32px;border:none;cursor:pointer;transition:all 0.2s}
+  .btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+  .btn-outline{background:transparent;color:var(--white);font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;padding:13px 32px;border:1px solid rgba(255,255,255,0.2);cursor:pointer;transition:all 0.2s}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+  .hero-visual{position:relative;z-index:1;display:flex;align-items:center;justify-content:center}
+  .hex-grid{display:grid;grid-template-columns:repeat(5,70px);gap:6px;transform:rotate(-10deg)}
+  .hex{width:70px;height:70px;background:rgba(255,255,255,0.04);border:1px solid rgba(232,160,32,0.15);display:flex;align-items:center;justify-content:center;font-size:22px;transition:all 0.3s}
+  .hex:hover{background:rgba(232,160,32,0.15);border-color:var(--accent)}
+  .hex.active{background:rgba(232,160,32,0.12);border-color:rgba(232,160,32,0.5)}
+  .stats-bar{position:absolute;bottom:0;left:0;right:0;background:rgba(22,32,64,0.95);border-top:1px solid rgba(232,160,32,0.2);display:grid;grid-template-columns:repeat(4,1fr);z-index:1}
+  .stat{padding:1.5rem 2rem;border-right:1px solid rgba(232,160,32,0.1)}
+  .stat:last-child{border-right:none}
+  .stat-num{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800;color:var(--accent);line-height:1}
+  .stat-label{font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+  section{padding:6rem 4rem}
+  .section-tag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:1rem;display:flex;align-items:center;gap:10px}
+  .section-tag::before{content:'';width:30px;height:1px;background:var(--accent)}
+  h2{font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:800;text-transform:uppercase;line-height:1;letter-spacing:-0.5px;margin-bottom:1.5rem}
+  .divider{width:60px;height:3px;background:var(--accent);margin-bottom:2rem}
+
+  #about{background:var(--steel2)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+  .about-text p{font-size:16px;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:1.5rem}
+  .about-pillars{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+  .pillar{padding:1.25rem;border:1px solid rgba(232,160,32,0.15);border-left:3px solid var(--accent)}
+  .pillar-title{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+  .pillar-desc{font-size:13px;color:var(--muted);line-height:1.6}
+  .about-visual{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(232,160,32,0.1)}
+  .av-cell{background:var(--steel2);padding:2.5rem 2rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0.75rem}
+  .av-icon{font-size:32px}
+  .av-label{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+
+  #services{background:var(--steel)}
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.05);margin-top:3rem}
+  .service-card{background:var(--steel);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background 0.3s}
+  .service-card:hover{background:var(--steel2)}
+  .service-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--accent);transition:height 0.4s}
+  .service-card:hover::before{height:100%}
+  .service-num{font-family:'Barlow Condensed',sans-serif;font-size:60px;font-weight:800;color:rgba(232,160,32,0.08);line-height:1;margin-bottom:1rem}
+  .service-icon{font-size:28px;margin-bottom:1rem}
+  .service-title{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:1rem}
+  .service-desc{font-size:14px;color:var(--muted);line-height:1.8}
+  .service-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:1.5rem}
+  .tag{font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border:1px solid rgba(232,160,32,0.2);color:var(--accent)}
+
+  #portfolio{background:var(--steel2)}
+  .portfolio-filter{display:flex;gap:0.75rem;margin:2rem 0 3rem;flex-wrap:wrap}
+  .filter-btn{background:transparent;border:1px solid rgba(255,255,255,0.1);color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;letter-spacing:1.5px;text-transform:uppercase;padding:8px 20px;cursor:pointer;transition:all 0.2s}
+  .filter-btn.active,.filter-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(232,160,32,0.08)}
+  .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.05)}
+  .project-card{background:var(--steel2);padding:2rem;position:relative;overflow:hidden;transition:background 0.3s}
+  .project-card:hover{background:#1a2850}
+  .project-type{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem}
+  .project-name{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:0.5rem}
+  .project-loc{font-size:13px;color:var(--muted)}
+  .project-year{position:absolute;top:2rem;right:2rem;font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:800;color:rgba(255,255,255,0.04);line-height:1}
+  .project-bar{height:2px;background:rgba(232,160,32,0.15);margin-top:1.25rem}
+  .project-bar-fill{height:100%;background:var(--accent);width:0;transition:width 0.6s ease}
+  .project-card:hover .project-bar-fill{width:100%}
+
+  #contact{background:var(--steel)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;margin-top:3rem}
+  .contact-info{display:flex;flex-direction:column;gap:1.5rem}
+  .contact-item{display:flex;align-items:flex-start;gap:1rem;padding:1.5rem;border:1px solid rgba(232,160,32,0.1)}
+  .contact-ico{font-size:20px;margin-top:2px}
+  .contact-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+  .contact-val{font-size:15px;color:var(--white)}
+  .contact-sub{font-size:13px;color:var(--muted);margin-top:2px}
+  .contact-form{display:flex;flex-direction:column;gap:1rem}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .form-group{display:flex;flex-direction:column;gap:6px}
+  .form-group label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+  .form-group input,.form-group textarea,.form-group select{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);color:var(--white);font-family:'Barlow',sans-serif;font-size:14px;padding:12px 16px;outline:none;transition:border-color 0.2s;-webkit-appearance:none;width:100%}
+  .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--accent)}
+  .form-group select option{background:var(--steel2)}
+  .form-group textarea{resize:vertical;min-height:120px}
+  .submit-btn{background:var(--accent);color:var(--steel);font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:14px;letter-spacing:2px;text-transform:uppercase;padding:15px 32px;border:none;cursor:pointer;transition:all 0.2s;align-self:flex-start;margin-top:0.5rem}
+  .submit-btn:hover{background:var(--accent2);transform:translateY(-1px)}
+
+  footer{background:#060e1b;padding:2.5rem 4rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(232,160,32,0.15)}
+  .footer-logo{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:20px;letter-spacing:3px}
+  .footer-logo span{color:var(--accent)}
+  .footer-copy{font-size:12px;color:var(--muted);letter-spacing:1px}
+  .footer-domain{font-size:12px;color:var(--accent);letter-spacing:1px}
+</style>
 </head>
 <body>
-  <h1>MEP-DC</h1>
-  <p>HVAC • Energy • Fire Protection</p>
+
+<!-- LANG BAR -->
+<div class="lang-bar">
+  <!-- Albanian Flag -->
+ <div class="flag-btn active" id="btn-sq" onclick="setLang('sq')">
+  <img src="./image(22).png" style="width:38px;height:26px;display:block;border-radius:2px;">
+  <div class="flag-tooltip">AL</div>
+</div>
+
+  <!-- UK Flag -->
+  <div class="flag-btn" id="btn-en" onclick="setLang('en')">
+    <svg viewBox="0 0 38 26" xmlns="http://www.w3.org/2000/svg">
+      <rect width="38" height="26" fill="#012169"/>
+      <line x1="0" y1="0" x2="38" y2="26" stroke="white" stroke-width="5"/>
+      <line x1="38" y1="0" x2="0" y2="26" stroke="white" stroke-width="5"/>
+      <line x1="0" y1="0" x2="38" y2="26" stroke="#C8102E" stroke-width="3"/>
+      <line x1="38" y1="0" x2="0" y2="26" stroke="#C8102E" stroke-width="3"/>
+      <rect x="15" y="0" width="8" height="26" fill="white"/>
+      <rect x="0" y="9" width="38" height="8" fill="white"/>
+      <rect x="16.5" y="0" width="5" height="26" fill="#C8102E"/>
+      <rect x="0" y="10.5" width="38" height="5" fill="#C8102E"/>
+    </svg>
+    <div class="flag-tooltip">EN</div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">MEP<span>.</span>DC</div>
+    <ul class="nav-links">
+      <li><a onclick="scrollToSec('about')" data-sq="Rreth nesh" data-en="About Us">Rreth nesh</a></li>
+      <li><a onclick="scrollToSec('services')" data-sq="Shërbime" data-en="Services">Shërbime</a></li>
+      <li><a onclick="scrollToSec('portfolio')" data-sq="Projektet" data-en="Projects">Projektet</a></li>
+      <li><a onclick="scrollToSec('contact')" data-sq="Kontakt" data-en="Contact">Kontakt</a></li>
+    </ul>
+    <button class="nav-cta" data-sq="Na kontaktoni" data-en="Get in Touch">Na kontaktoni</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-tag"><div class="hero-dot"></div><span data-sq="Engineering Excellence · Shqipëri" data-en="Engineering Excellence · Albania">Engineering Excellence · Shqipëri</span></div>
+    <h1 data-sq="Zgjidhje<br><span class='line2'>MEP</span><br>Profesionale" data-en="Professional<br><span class='line2'>MEP</span><br>Solutions">Zgjidhje<br><span class="line2">MEP</span><br>Profesionale</h1>
+    <p class="hero-desc" data-sq="Projektim dhe zbatim i sistemeve Mechanical, Electrical dhe Plumbing për ndërtesa rezidenciale, komerciale dhe industriale." data-en="Design and implementation of Mechanical, Electrical, and Plumbing systems for residential, commercial, and industrial buildings.">Projektim dhe zbatim i sistemeve Mechanical, Electrical dhe Plumbing për ndërtesa rezidenciale, komerciale dhe industriale.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" data-sq="Shiko projektet" data-en="View Projects">Shiko projektet</button>
+      <button class="btn-outline" data-sq="Na kontaktoni" data-en="Contact Us">Na kontaktoni</button>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hex-grid">
+      <div class="hex active">⚡</div><div class="hex">🔧</div><div class="hex active">💧</div><div class="hex">🏗</div><div class="hex active">⚙️</div>
+      <div class="hex">🔌</div><div class="hex active">🌡</div><div class="hex">💨</div><div class="hex">🔧</div><div class="hex active">⚡</div>
+      <div class="hex">💧</div><div class="hex active">🏗</div><div class="hex">⚙️</div><div class="hex active">🔌</div><div class="hex">🌡</div>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-num">120+</div><div class="stat-label" data-sq="Projekte të Realizuara" data-en="Completed Projects">Projekte të Realizuara</div></div>
+    <div class="stat"><div class="stat-num">15+</div><div class="stat-label" data-sq="Vjet Eksperiencë" data-en="Years Experience">Vjet Eksperiencë</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label" data-sq="Fushat e Ekspertizës" data-en="Fields of Expertise">Fushat e Ekspertizës</div></div>
+    <div class="stat"><div class="stat-num">98%</div><div class="stat-label" data-sq="Klientë të Kënaqur" data-en="Satisfied Clients">Klientë të Kënaqur</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-tag" data-sq="Rreth Nesh" data-en="About Us">Rreth Nesh</div>
+      <h2 data-sq="Inxhinierë me<br><span style='color:var(--accent)'>vizion</span>" data-en="Engineers with<br><span style='color:var(--accent)'>vision</span>">Inxhinierë me<br><span style="color:var(--accent)">vizion</span></h2>
+      <div class="divider"></div>
+      <p data-sq="MEP-DC është kompani shqiptare e specializuar në projektim dhe zbatim të sistemeve Mechanical, Electrical dhe Plumbing. Ndërtojmë infrastrukturë teknike të qëndrueshme dhe efiçente për çdo lloj objekti." data-en="MEP-DC is an Albanian company specializing in the design and implementation of Mechanical, Electrical, and Plumbing systems. We build sustainable and efficient technical infrastructure for every type of building.">MEP-DC është kompani shqiptare e specializuar në projektim dhe zbatim të sistemeve Mechanical, Electrical dhe Plumbing. Ndërtojmë infrastrukturë teknike të qëndrueshme dhe efiçente për çdo lloj objekti.</p>
+      <p data-sq="Me ekip të certifikuar inxhinierësh dhe teknologji moderne, ofrojmë shërbime gjithëpërfshirëse — nga konsulenca fillestare deri në dorëzimin final të projektit." data-en="With a team of certified engineers and modern technology, we provide comprehensive services — from initial consultation to the final project handover.">Me ekip të certifikuar inxhinierësh dhe teknologji moderne, ofrojmë shërbime gjithëpërfshirëse — nga konsulenca fillestare deri në dorëzimin final të projektit.</p>
+      <div class="about-pillars">
+        <div class="pillar"><div class="pillar-title" data-sq="Cilësi" data-en="Quality">Cilësi</div><div class="pillar-desc" data-sq="Standarde ndërkombëtare në çdo projekt" data-en="International standards on every project">Standarde ndërkombëtare në çdo projekt</div></div>
+        <div class="pillar"><div class="pillar-title" data-sq="Siguri" data-en="Safety">Siguri</div><div class="pillar-desc" data-sq="Pajtueshmëri me të gjitha rregulloret" data-en="Compliance with all regulations">Pajtueshmëri me të gjitha rregulloret</div></div>
+        <div class="pillar"><div class="pillar-title" data-sq="Inovacion" data-en="Innovation">Inovacion</div><div class="pillar-desc" data-sq="Teknologji moderne dhe BIM modeling" data-en="Modern technology and BIM modeling">Teknologji moderne dhe BIM modeling</div></div>
+        <div class="pillar"><div class="pillar-title" data-sq="Afate" data-en="Deadlines">Afate</div><div class="pillar-desc" data-sq="Respektim i rreptë i orareve" data-en="Strict adherence to schedules">Respektim i rreptë i orareve</div></div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="av-cell"><div class="av-icon">⚡</div><div class="av-label" data-sq="Elektrike" data-en="Electrical">Elektrike</div></div>
+      <div class="av-cell"><div class="av-icon">💨</div><div class="av-label" data-sq="Mekanike" data-en="Mechanical">Mekanike</div></div>
+      <div class="av-cell"><div class="av-icon">💧</div><div class="av-label" data-sq="Hidraulike" data-en="Plumbing">Hidraulike</div></div>
+      <div class="av-cell"><div class="av-icon">🔥</div><div class="av-label" data-sq="Ngrohje" data-en="Heating">Ngrohje</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag" data-sq="Shërbime" data-en="Services">Shërbime</div>
+  <h2 data-sq="Çfarë ofrojmë" data-en="What We Offer">Çfarë ofrojmë</h2>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-num">01</div><div class="service-icon">⚡</div><div class="service-title" data-sq="Sistemet Elektrike" data-en="Electrical Systems">Sistemet Elektrike</div><div class="service-desc" data-sq="Projektim dhe instalim i sistemeve elektrike të fuqisë, ndriçimit, mbrojtjes nga rrufeja dhe sistemeve inteligjente BMS." data-en="Design and installation of power, lighting, lightning protection, and intelligent BMS systems.">Projektim dhe instalim i sistemeve elektrike të fuqisë, ndriçimit, mbrojtjes nga rrufeja dhe sistemeve inteligjente BMS.</div><div class="service-tags"><span class="tag">Low & High Voltage</span><span class="tag">LED Lighting</span><span class="tag">BMS</span><span class="tag">Solar PV</span></div></div>
+    <div class="service-card"><div class="service-num">02</div><div class="service-icon">💨</div><div class="service-title" data-sq="Sistemet Mekanike" data-en="Mechanical Systems">Sistemet Mekanike</div><div class="service-desc" data-sq="HVAC, ventilim, kondicionim dhe sisteme të ngrohjes. Zgjidhje energjike efiçente për ndërtesa komerciale dhe industriale." data-en="HVAC, ventilation, air conditioning and heating systems. Energy-efficient solutions for commercial and industrial buildings.">HVAC, ventilim, kondicionim dhe sisteme të ngrohjes. Zgjidhje energjike efiçente për ndërtesa komerciale dhe industriale.</div><div class="service-tags"><span class="tag">HVAC</span><span class="tag">Ventilation</span><span class="tag">Chiller & Boiler</span><span class="tag">Energy</span></div></div>
+    <div class="service-card"><div class="service-num">03</div><div class="service-icon">💧</div><div class="service-title" data-sq="Sistemet Hidraulike" data-en="Plumbing Systems">Sistemet Hidraulike</div><div class="service-desc" data-sq="Rrjetet e ujit të pijshëm, kanalizimeve, sisteme fikje zjarri dhe tratimit të ujërave — projektim i plotë sipas normave." data-en="Potable water networks, drainage, fire suppression, and water treatment systems — full design to code.">Rrjetet e ujit të pijshëm, kanalizimeve, sisteme fikje zjarri dhe tratimit të ujërave — projektim i plotë sipas normave.</div><div class="service-tags"><span class="tag">Potable Water</span><span class="tag">Drainage</span><span class="tag">Fire Suppression</span><span class="tag">Sprinkler</span></div></div>
+    <div class="service-card"><div class="service-num">04</div><div class="service-icon">🏗</div><div class="service-title" data-sq="Projektim BIM" data-en="BIM Design">Projektim BIM</div><div class="service-desc" data-sq="Modelim 3D i plotë me BIM për koordinim optimal të të gjitha disiplinave MEP." data-en="Full 3D BIM modeling for optimal coordination across all MEP disciplines.">Modelim 3D i plotë me BIM për koordinim optimal të të gjitha disiplinave MEP.</div><div class="service-tags"><span class="tag">Revit MEP</span><span class="tag">Clash Detection</span><span class="tag">3D Modeling</span></div></div>
+    <div class="service-card"><div class="service-num">05</div><div class="service-icon">🔥</div><div class="service-title" data-sq="Mbrojtja nga Zjarri" data-en="Fire Protection">Mbrojtja nga Zjarri</div><div class="service-desc" data-sq="Sisteme komplekse fikje zjarri, alarmi, sprinkler dhe rrugë evakuimi sipas standardeve NFPA dhe EN." data-en="Complex fire suppression, alarm, sprinkler, and evacuation systems per NFPA and EN standards.">Sisteme komplekse fikje zjarri, alarmi, sprinkler dhe rrugë evakuimi sipas standardeve NFPA dhe EN.</div><div class="service-tags"><span class="tag">Fire Alarm</span><span class="tag">Sprinkler</span><span class="tag">NFPA</span></div></div>
+    <div class="service-card"><div class="service-num">06</div><div class="service-icon">📋</div><div class="service-title" data-sq="Konsulencë & Mbikëqyrje" data-en="Consulting & Supervision">Konsulencë & Mbikëqyrje</div><div class="service-desc" data-sq="Konsulencë teknike, auditim energjie, mbikëqyrje kantieri dhe verifikim i punimeve MEP." data-en="Technical consulting, energy auditing, site supervision, and MEP works verification.">Konsulencë teknike, auditim energjie, mbikëqyrje kantieri dhe verifikim i punimeve MEP.</div><div class="service-tags"><span class="tag">Audit</span><span class="tag">Supervision</span><span class="tag">Certification</span></div></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-tag" data-sq="Projektet" data-en="Projects">Projektet</div>
+  <h2 data-sq="Punët tona" data-en="Our Work">Punët tona</h2>
+  <div class="portfolio-filter">
+    <button class="filter-btn active" data-sq="Të gjitha" data-en="All">Të gjitha</button>
+    <button class="filter-btn" data-sq="Rezidencial" data-en="Residential">Rezidencial</button>
+    <button class="filter-btn" data-sq="Komercial" data-en="Commercial">Komercial</button>
+    <button class="filter-btn" data-sq="Industrial" data-en="Industrial">Industrial</button>
+    <button class="filter-btn" data-sq="Publik" data-en="Public">Publik</button>
+  </div>
+  <div class="projects-grid">
+    <div class="project-card"><div class="project-type" data-sq="Rezidencial · MEP i plotë" data-en="Residential · Full MEP">Rezidencial · MEP i plotë</div><div class="project-name">Green Tower Complex</div><div class="project-loc">Tirana, Albania</div><div class="project-year">2024</div><div class="project-bar"><div class="project-bar-fill"></div></div></div>
+    <div class="project-card"><div class="project-type" data-sq="Komercial · Elektrike & HVAC" data-en="Commercial · Electrical & HVAC">Komercial · Elektrike & HVAC</div><div class="project-name">Plaza Shopping Center</div><div class="project-loc">Durrës, Albania</div><div class="project-year">2024</div><div class="project-bar"><div class="project-bar-fill"></div></div></div>
+    <div class="project-card"><div class="project-type" data-sq="Publik · Sisteme Hidraulike" data-en="Public · Plumbing Systems">Publik · Sisteme Hidraulike</div><div class="project-name">Regional Hospital</div><div class="project-loc">Shkodër, Albania</div><div class="project-year">2023</div><div class="project-bar"><div class="project-bar-fill"></div></div></div>
+    <div class="project-card"><div class="project-type" data-sq="Industrial · MEP & BIM" data-en="Industrial · MEP & BIM">Industrial · MEP & BIM</div><div class="project-name">FKSH Production Facility</div><div class="project-loc">Elbasan, Albania</div><div class="project-year">2023</div><div class="project-bar"><div class="project-bar-fill"></div></div></div>
+    <div class="project-card"><div class="project-type" data-sq="Komercial · Zjarri & Elektrike" data-en="Commercial · Fire & Electrical">Komercial · Zjarri & Elektrike</div><div class="project-name">Adriatik Resort Hotel</div><div class="project-loc">Vlorë, Albania</div><div class="project-year">2022</div><div class="project-bar"><div class="project-bar-fill"></div></div></div>
+    <div class="project-card"><div class="project-type" data-sq="Rezidencial · Fotovoltaik" data-en="Residential · Solar PV">Rezidencial · Fotovoltaik</div><div class="project-name">Panorama Residential Complex</div><div class="project-loc">Tirana, Albania</div><div class="project-year">2022</div><div class="project-bar"><div class="project-bar-fill"></div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag" data-sq="Kontakt" data-en="Contact">Kontakt</div>
+  <h2 data-sq="Na<br><span style='color:var(--accent)'>kontaktoni</span>" data-en="Get in<br><span style='color:var(--accent)'>touch</span>">Na<br><span style="color:var(--accent)">kontaktoni</span></h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <p style="font-size:16px;font-weight:300;color:var(--muted);line-height:1.9;margin-bottom:1rem" data-sq="Jeni gati të filloni projektin tuaj? Ekipi ynë i inxhinierëve është në dispozicion për çdo konsulencë fillestare falas." data-en="Ready to start your project? Our team of engineers is available for a free initial consultation.">Jeni gati të filloni projektin tuaj? Ekipi ynë i inxhinierëve është në dispozicion për çdo konsulencë fillestare falas.</p>
+      <div class="contact-item"><div class="contact-ico">📍</div><div><div class="contact-label" data-sq="Adresa" data-en="Address">Adresa</div><div class="contact-val">Rruga e Kavajës, Nr. 12</div><div class="contact-sub">Tiranë, Shqipëri</div></div></div>
+      <div class="contact-item"><div class="contact-ico">📞</div><div><div class="contact-label" data-sq="Telefon" data-en="Phone">Telefon</div><div class="contact-val">+355 69 XXX XXXX</div><div class="contact-sub" data-sq="E Hënë – E Premte, 08:00 – 17:00" data-en="Monday – Friday, 08:00 – 17:00">E Hënë – E Premte, 08:00 – 17:00</div></div></div>
+      <div class="contact-item"><div class="contact-ico">✉️</div><div><div class="contact-label">Email</div><div class="contact-val">info@mep-dc.com</div><div class="contact-sub" data-sq="Përgjigje brenda 24 orëve" data-en="Response within 24 hours">Përgjigje brenda 24 orëve</div></div></div>
+      <div class="contact-item"><div class="contact-ico">🌐</div><div><div class="contact-label">Website</div><div class="contact-val">www.mep-dc.com</div></div></div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group"><label data-sq="Emri & Mbiemri" data-en="Full Name">Emri & Mbiemri</label><input type="text" data-placeholder-sq="Emri juaj" data-placeholder-en="Your name" placeholder="Emri juaj"></div>
+        <div class="form-group"><label data-sq="Kompania" data-en="Company">Kompania</label><input type="text" data-placeholder-sq="Emri i kompanisë" data-placeholder-en="Company name" placeholder="Emri i kompanisë"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Email</label><input type="email" placeholder="email@company.com"></div>
+        <div class="form-group"><label data-sq="Telefon" data-en="Phone">Telefon</label><input type="tel" placeholder="+355 6X XXX XXXX"></div>
+      </div>
+      <div class="form-group">
+        <label data-sq="Lloji i projektit" data-en="Project Type">Lloji i projektit</label>
+        <select>
+          <option data-sq="Zgjidhni llojin..." data-en="Select type...">Zgjidhni llojin...</option>
+          <option data-sq="Sisteme Elektrike" data-en="Electrical Systems">Sisteme Elektrike</option>
+          <option data-sq="Sisteme Mekanike (HVAC)" data-en="Mechanical Systems (HVAC)">Sisteme Mekanike (HVAC)</option>
+          <option data-sq="Sisteme Hidraulike" data-en="Plumbing Systems">Sisteme Hidraulike</option>
+          <option data-sq="MEP i plotë" data-en="Full MEP">MEP i plotë</option>
+          <option data-sq="Projektim BIM" data-en="BIM Design">Projektim BIM</option>
+          <option data-sq="Konsulencë" data-en="Consulting">Konsulencë</option>
+        </select>
+      </div>
+      <div class="form-group"><label data-sq="Mesazhi" data-en="Message">Mesazhi</label><textarea data-placeholder-sq="Përshkruani projektin tuaj..." data-placeholder-en="Describe your project..." placeholder="Përshkruani projektin tuaj..."></textarea></div>
+      <button class="submit-btn" data-sq="Dërgoni kërkesën →" data-en="Send Request →">Dërgoni kërkesën →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">MEP<span>.</span>DC</div>
+  <div class="footer-copy" data-sq="© 2025 MEP-DC. Të gjitha të drejtat e rezervuara." data-en="© 2025 MEP-DC. All rights reserved.">© 2025 MEP-DC. Të gjitha të drejtat e rezervuara.</div>
+  <div class="footer-domain">mep-dc.com</div>
+</footer>
+
+<script>
+let currentLang='sq';
+function setLang(lang){
+  currentLang=lang;
+  document.getElementById('btn-sq').classList.toggle('active',lang==='sq');
+  document.getElementById('btn-en').classList.toggle('active',lang==='en');
+  document.querySelectorAll('[data-sq]').forEach(el=>{
+    const val=el.getAttribute('data-'+lang);
+    if(!val)return;
+    if(el.tagName==='OPTION')el.textContent=val;
+    else if(el.tagName==='INPUT'||el.tagName==='TEXTAREA')el.placeholder=val;
+    else el.innerHTML=val;
+  });
+  document.querySelectorAll('[data-placeholder-sq]').forEach(el=>{
+    const ph=el.getAttribute('data-placeholder-'+lang);
+    if(ph)el.placeholder=ph;
+  });
+  document.documentElement.lang=lang;
+}
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+function scrollToSec(id){
+  const el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth'});
+}
+</script>
 </body>
 </html>
